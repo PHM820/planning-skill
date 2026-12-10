@@ -109,7 +109,8 @@ skills/phm-planning/
   templates/PLAN.md             # PLAN 틀 (결정 기록 섹션 포함)
 docs/spec/                    # 원본 명세 v1.3
 docs/01~03                    # 설계안, 구현 전 레드팀, 설계 결정 기록
-tests/                        # 효과 비교 프로토콜, 결과, 로컬 검증 체크리스트
+docs/04-evaluation-summary.md # 평가 결과 요약 (먼저 읽기 좋음)
+tests/                        # 효과 비교 프로토콜, 결과, 원자료(data/), 로컬 검증 체크리스트
 ```
 
 
