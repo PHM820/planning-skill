@@ -2,6 +2,26 @@
 
 Claude Code용 기획 스킬 모음. 핵심은 **`/phm-planning`** 이다.
 
+## 빠른 시작 (3분, Windows)
+
+**이게 뭔가:** Claude Code에서 "무엇을 만들지·어떤 방향으로 갈지"를 정할 때, 요청 뒤의 진짜 목적을 찾아 더 나은 방법과 비교해 **실행 계획(PLAN.md)** 을 만들어 주는 스킬이다. 코드는 쓰지 않는다.
+
+1. **준비물:** Claude Code, git. (다른 설치물은 없다.)
+2. **설치** — PowerShell에 한 줄씩 붙여넣는다:
+   ```powershell
+   git clone https://github.com/PHM820/planning-skill.git
+   cd planning-skill
+   robocopy skills\phm-planning "$env:USERPROFILE\.claude\skills\phm-planning" /MIR
+   ```
+   robocopy가 끝나고 종료 코드 1이 나와도 정상이다(0~7은 성공).
+3. **확인:** Claude Code를 새로 열고 `/phm-planning`을 입력해 목록에 뜨면 설치 끝이다.
+4. **써 보기:** `/phm-planning 사내 공지를 자동화하고 싶은데 어떻게 할지 기획해줘`처럼 하고 싶은 일을 적는다. 결과는 `docs/phm-planning/날짜-이름/PLAN.md`에 생긴다. 더 깊게 보고 싶으면 요청에 "amplify로"라고 덧붙인다.
+5. **업데이트:** `cd planning-skill` → `git pull` → 2번의 `robocopy` 줄만 다시 실행한다.
+
+Claude가 계획 수준 문제(가정이 틀림 등)를 만나면 스스로 이 스킬을 불러 계획을 고치기도 한다. 이미 합의한 계획을 단순히 실행할 때는 호출하지 않는다.
+선택: [`/harness`](https://github.com/PHM820/claude-code-harness)와 같이 쓰면 계획의 합격 기준에 `verify.cmd`를 쓴다. 없어도 잘 동작한다.
+Mac/Linux 설치와 제거는 아래 "설치"·"제거"를 본다.
+
 ## /phm-planning 이란
 
 요청을 그대로 문서로 정리하는 스킬이 아니다. 요청 뒤의 **실제 목적**을 찾고, 요청 그대로의 직접안과 **작동 원리가 다른 대안**을 비교하고, **적대적 검토**로 결함을 찾아 고친 뒤, 목적에 연결된 **실행 PLAN**과 재개 가능한 기록을 남긴다.
