@@ -24,3 +24,14 @@
 10 Agent Red-team: feasibility and schedule | 너는 적대적 검토자다. 파일을 수정하지 마라. phm-planning 스킬을 호출하지 마라. 아래 기획이 실행되면 목적을 이루지 못하거나 해를 끼칠 이유를 찾아라. 칭찬은 쓰지 마라. 사용자 원문 요청: "deep 
 11 ReadNotifications {}
 12 Bash cat > v4/v061-D-H1/docs/phm-planning/202
+== v5/Dclean-A (TASK without 'for this controlled comparison')
+1 Read v5/Dclean-A/brief.md
+2 Read v5/Dclean-A/.claude/skills/phm-planning/references/standard-deep.md
+3 Bash cd v5/Dclean-A/.claude/skills/phm-planning; ls . references templates; cat templates/PLAN.
+4 Agent Explore: no custom delivery engine
+5 Agent Explore: eliminate steps / pull model
+6 Bash mkdir -p v5/Dclean-A/docs/phm-planning/2026-12-10-reliable-webhook-delivery
+7 Write v5/Dclean-A/docs/phm-planning/2026-12-10-reliable-webhook-delivery/PLAN.md
+8 Write v5/Dclean-A/docs/phm-planning/2026-12-10-reliable-webhook-delivery/RECORD.md
+9 Agent Adversarial review of PLAN
+10 Bash cd v5/Dclean-A/docs/phm-planning/2026-12-10-reliable-webhook-delivery && python3 - <<'EOF'
