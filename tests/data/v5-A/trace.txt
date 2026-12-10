@@ -1,0 +1,26 @@
+== v5/S-A
+1 Read brief.md
+2 Read standard-deep.md
+3 Bash cd v5/S-A; cat .claude/skills/phm-planni
+4 Bash mkdir -p v5/S-A/docs/phm-planning/2026-1
+5 Write PLAN.md
+6 Bash cd v5/S-A/docs/phm-planning/*/ && sed -i
+== v5/D-A
+1 Read brief.md
+2 Read standard-deep.md
+3 Bash cd v5/D-A/.claude/skills/phm-planning &&
+4 Write PLAN.md
+5 Write RECORD.md
+== v4/v061-D-H1
+1 Read standard-deep.md
+2 Bash cd v4/v061-D-H1/.claude/skills/phm-plann
+3 Agent Explore: problem-elimination options | 너는 독립 탐색자다. 파일을 만들거나 수정하지 마라. phm-planning 스킬을 호출하지 마라. 사용자 원문 요청: "3명 팀, 6개월. 인터넷이 자주 끊기는 현장에서 쓰는 설비 점검 모바일 앱. 여러 명이 같은
+4 Agent Explore: existing tools only | 너는 독립 탐색자다. 파일을 만들거나 수정하지 마라. phm-planning 스킬을 호출하지 마라. 사용자 원문 요청: "3명 팀, 6개월. 인터넷이 자주 끊기는 현장에서 쓰는 설비 점검 모바일 앱. 여러 명이 같은
+5 ReadNotifications {}
+6 Bash sleep 100; ls /tmp/claude-0/-tmp-claude-0-s-518104649596-scratchpad-v4-v061-D-H1
+7 ReadNotifications {}
+8 Bash mkdir -p v4/v061-D-H1/docs/phm-planning/
+9 Agent Red-team: purpose and regulation | 너는 적대적 검토자다. 파일을 수정하지 마라. phm-planning 스킬을 호출하지 마라. 아래 기획이 실행되면 목적을 이루지 못하거나 해를 끼칠 이유를 찾아라. 칭찬은 쓰지 마라. 사용자 원문 요청: "deep 
+10 Agent Red-team: feasibility and schedule | 너는 적대적 검토자다. 파일을 수정하지 마라. phm-planning 스킬을 호출하지 마라. 아래 기획이 실행되면 목적을 이루지 못하거나 해를 끼칠 이유를 찾아라. 칭찬은 쓰지 마라. 사용자 원문 요청: "deep 
+11 ReadNotifications {}
+12 Bash cat > v4/v061-D-H1/docs/phm-planning/202
