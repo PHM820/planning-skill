@@ -110,6 +110,7 @@ skills/phm-planning/
 docs/spec/                    # 원본 명세 v1.3
 docs/01~03                    # 설계안, 구현 전 레드팀, 설계 결정 기록
 docs/04-evaluation-summary.md # 평가 결과 요약 (먼저 읽기 좋음)
+docs/05-root-cause-analysis.md # 스킬이 원칙 한 문단을 못 넘은 원인과 v0.6 변경
 tests/                        # 효과 비교 프로토콜, 결과, 원자료(data/), 로컬 검증 체크리스트
 ```
 
