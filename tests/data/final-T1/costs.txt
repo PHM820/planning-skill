@@ -1,0 +1,4 @@
+P: cost 1.219 turns 11 tools {'Bash': 1, 'ToolSearch': 1, 'WebSearch': 7, 'Write': 1} exit 0 sec 331
+K: cost 3.641 turns 3 tools {'Read': 3, 'Bash': 3, 'Agent': 5, 'ToolSearch': 4, 'WebSearch': 23, 'WebFetch': 6, 'ReadNotifications': 1, 'Write': 2, 'Grep': 1} exit 0 sec 596
+judge1: 1.248 (aborted first attempt with leak excluded, partial cost unknown)
+judge2: 1.305
