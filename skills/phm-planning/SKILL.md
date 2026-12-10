@@ -64,6 +64,16 @@ argument-hint: "[direct|amplify|resume|revise|review] <요청 또는 기획 폴�
 - 여러 세션·사람에게 이어질 일이면 `docs/phm-planning/<YYYY-MM-DD>-<ascii-slug>/PLAN.md`를 남긴다(`records.md`).
 - 아니면 대화로 끝낸다.
 - `amplify`는 작업 파일 때문에 항상 폴더를 만든다.
+- PLAN.md 맨 위 머리말은 아래 형식이다. `records.md`를 읽지 못해도 지킨다(상태 값은 다섯 개 중 하나만, 다른 말로 바꾸지 않는다).
+```
+상태: READY | DRAFT | WAITING_USER | BLOCKED | CANCELLED
+경로: direct | amplify
+목적: <한두 문장>
+다음 행동: <누가 무엇을>
+미결정: <없음 | 질문 — 추천 기본값>
+마지막 검토: <날짜, 방식 라벨, 미해결 blocker 수>
+갱신: <날짜> <한 줄 요약>
+```
 
 ## 4. 끝 (모든 경로)
 
