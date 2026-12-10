@@ -8,8 +8,9 @@ Claude Code용 기획 스킬 모음. 핵심은 **`/phm-planning`** 이다.
 
 - 사용자가 정한 목적·필수 요구는 지키고, 사용자가 제시한 "방법"은 더 나은 길이 있으면 근거와 함께 제안한다(위임 근거 없이 몰래 바꾸지 않음).
 - **Claude가 스스로 호출할 수 있다.** 방향을 잘못 잡으면 손실이 큰 상황(새 제품·기능 방향, 제시한 방법이 목적에 맞는지 의심, 여러 접근 간 선택, 여러 단계 작업 시작)에서만. 작은 수정·질문 답변·이미 합의된 계획의 실행에는 호출하지 않는다.
-- 호출된 뒤에도 **기획의 기대 효과 vs 비용**을 먼저 판단한다. 가치가 없으면 기획하지 않고 원래 작업을 한다. 가치가 있으면 가장 가벼운 깊이부터(quick: 한 파일·질문 0~1개 → standard → deep: 독립 탐색·독립 검토).
-- 자율 호출은 standard까지만 스스로 시작하고, deep의 추가 비용은 먼저 묻는다. 첫 줄에 기획부터 한다는 사실을 알리므로 "바로 해 줘"로 건너뛸 수 있다.
+- v0.8부터 경로는 둘이다. **direct**: 핵심 원칙 한 문단으로 모델이 스스로 기획한다. **amplify**: 같은 원칙 위에서 독립 탐색자 → 소유자 없는 종합자 → 새 맥락 검토자로 맥락을 나누고, 결과를 원문 파일로 넘긴다(`work/`). 단독 사고의 고착과 자기 초안 중심 종합을 보완하려는 구조다.
+- 경로는 사용자가 지정하면 그대로 따른다. 지정이 없으면 요청에 보이는 사실(방향·전략 질문, 큰 실패 비용, 제시 방법에 대한 의심)로 추천하고, 첫 줄에 바꾸는 법을 알린다. 자율 호출의 amplify는 비용을 먼저 묻는다.
+- 사용자 권한과 필수 요구는 모든 맥락의 전제이자 최종 검증 기준이다.
 - 검토하지 않은 것을 했다고 쓰지 않는다. 미해결 결함이 있으면 `READY`라고 하지 않는다.
 
 원본 명세: [`docs/spec/PHM-Planning-v1.3.md`](docs/spec/PHM-Planning-v1.3.md) · 설계 결정: [`docs/03-design-decisions.md`](docs/03-design-decisions.md) · 테스트 결과: [`tests/RESULTS.md`](tests/RESULTS.md)
@@ -17,10 +18,9 @@ Claude Code용 기획 스킬 모음. 핵심은 **`/phm-planning`** 이다.
 ## 사용법
 
 ```text
-/phm-planning <요청>                 # 깊이 자동 선택
-/phm-planning quick <요청>           # 작고 되돌리기 쉬운 일
-/phm-planning standard <요청>
-/phm-planning deep <요청>            # 기술 난제·큰 위험·독창성
+/phm-planning <요청>                 # 경로 추천 후 진행
+/phm-planning direct <요청>          # 원칙 한 문단으로 바로 기획 (이전 quick·standard)
+/phm-planning amplify <요청>         # 맥락 분리 증폭 (이전 deep)
 /phm-planning resume [폴더]          # 이어하기 (폴더 생략 시 목록)
 /phm-planning revise [폴더] <변경>   # 바뀐 부분만 갱신
 /phm-planning review [폴더]          # 기획을 고치지 않고 검토만 (REVIEW-날짜.md)
@@ -33,7 +33,8 @@ Claude Code용 기획 스킬 모음. 핵심은 **`/phm-planning`** 이다.
 | 파일 | 내용 |
 |---|---|
 | `PLAN.md` | 상태 머리말, 왜·목적·보호 요구, 선택과 이유, 실행 계획, 인수인계, 결정 기록 (기본은 이것 하나) |
-| `RECORD.md` | 결정 기록이 길어질 때만 분리 (주로 deep) |
+| `RECORD.md` | 결정 기록이 길어질 때만 분리 |
+| `work/` | amplify의 전제 묶음·틀·종합·검토 원문 |
 | `REVIEW-<날짜>.md` | review 모드 결과 |
 
 상태: `READY`(실행 가능한 계획. 구현 완료 아님) / `DRAFT` / `WAITING_USER` / `BLOCKED` / `CANCELLED`
@@ -102,15 +103,17 @@ rm -rf ~/.claude/skills/phm-planning   # Linux / macOS
 
 ```
 skills/phm-planning/
-  SKILL.md                    # 핵심 절차 (항상 로드)
-  references/thinking-tools.md  # 사고 기법·독립 탐색 브리프 (막혔을 때만)
-  references/red-team.md        # 적대적 검토 절차·검토자 브리프
-  references/records.md         # 기록·PLAN 규칙·resume·revise
+  SKILL.md                    # 전제·핵심 원칙·경로 선택 (항상 로드)
+  references/amplify.md         # 맥락 분리 증폭: 탐색자·종합자·검토자 브리프와 정보 흐름
+  references/records.md         # PLAN 규칙·resume·revise·review (파일을 남길 때만)
   templates/PLAN.md             # PLAN 틀 (결정 기록 섹션 포함)
 docs/spec/                    # 원본 명세 v1.3
 docs/01~03                    # 설계안, 구현 전 레드팀, 설계 결정 기록
 docs/04-evaluation-summary.md # 평가 결과 요약 (먼저 읽기 좋음)
 docs/05-root-cause-analysis.md # 스킬이 원칙 한 문단을 못 넘은 원인과 v0.6 변경
+archive/phm-planning-v071/    # 보존판 v0.7.1 (/phm-planning-v071로 나란히 설치 가능, 자동 호출 꺼짐)
+docs/12-structure-redesign.md # v0.8 구조 근거
+docs/13-v080-review.md        # v0.8 일관성·작동 가능성 검토
 tests/                        # 효과 비교 프로토콜, 결과, 원자료(data/), 로컬 검증 체크리스트
 ```
 
