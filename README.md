@@ -32,9 +32,8 @@ Claude Code용 기획 스킬 모음. 핵심은 **`/phm-planning`** 이다.
 
 | 파일 | 내용 |
 |---|---|
-| `PLAN.md` | 상태 머리말, 왜·목적·보호 요구, 선택한 설계, 실행 계획, 인수인계 (quick은 이것 하나) |
-| `RECORD.md` | 원문 요청, 요청 해부, 직접안, 조사, 대안 비교, 레드팀, 완료 점검, 변경 이력 |
-| `DESIGN.md` | PLAN이 길어질 때만 분리 |
+| `PLAN.md` | 상태 머리말, 왜·목적·보호 요구, 선택과 이유, 실행 계획, 인수인계, 결정 기록 (기본은 이것 하나) |
+| `RECORD.md` | 결정 기록이 길어질 때만 분리 (주로 deep) |
 | `REVIEW-<날짜>.md` | review 모드 결과 |
 
 상태: `READY`(실행 가능한 계획. 구현 완료 아님) / `DRAFT` / `WAITING_USER` / `BLOCKED` / `CANCELLED`
@@ -107,7 +106,7 @@ skills/phm-planning/
   references/thinking-tools.md  # 사고 기법·독립 탐색 브리프 (막혔을 때만)
   references/red-team.md        # 적대적 검토 절차·검토자 브리프
   references/records.md         # 기록·PLAN 규칙·resume·revise
-  templates/PLAN.md, RECORD.md  # standard/deep용 틀
+  templates/PLAN.md             # PLAN 틀 (결정 기록 섹션 포함)
 docs/spec/                    # 원본 명세 v1.3
 docs/01~03                    # 설계안, 구현 전 레드팀, 설계 결정 기록
 tests/                        # 효과 비교 프로토콜, 결과, 로컬 검증 체크리스트
