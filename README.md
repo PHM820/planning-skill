@@ -117,7 +117,7 @@ rm -rf ~/.claude/skills/phm-planning   # Linux / macOS
 ## 다른 도구와 함께 쓰기 (선택, 의존 없음)
 
 - **claude-code-harness (`/harness`)**: 프로젝트에 `.claude/verify.cmd`가 있으면 PLAN 작업의 합격 기준에 그 명령을 활용한다. 없어도 동작한다.
-- **claude-code-delegate (`/delegate-all`)**: 실행을 그쪽에 맡기려면 PLAN 끝에 복붙용 `/delegate-all` 인자 블록을 만든다(목표·비범위·이미 정해진 답·마일스톤 후보). 넘긴 뒤 원본은 목적·설계 = phm 기획 폴더, 진행 상태 = delegate-all 파일. 실행 중 계획을 바꿔야 하면 `/phm-planning revise`.
+- **claude-code-delegate (`/delegate-all`)**: 서로 보완하는 관계라 같이 설치해도 된다(기획·재기획 = phm, 분배·실행·검증 = delegate). 실행을 그쪽에 맡기려면 PLAN 끝에 복붙용 `/delegate-all` 인자 블록을 만든다(목표·비범위·이미 정해진 답·마일스톤 후보). 넘긴 뒤 원본은 목적·설계 = phm 기획 폴더, 진행 상태 = delegate-all 파일. 실행 중 계획을 바꿔야 하면 `/phm-planning revise`.
 - 선택형 질문 도구(AskUserQuestion)를 쓰지 않고 텍스트로 한 번에 묻는다. 기존 전역 훅과 충돌하지 않는다.
 
 ## 저장소 구조
