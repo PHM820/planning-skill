@@ -1,0 +1,12 @@
+{
+ "good.md": 0,
+ "bad_id.md": 1,
+ "bad_name.md": 1,
+ "bad_irrev.md": 1,
+ "bad_order.md": 1,
+ "bad_state.md": 1,
+ "bad_accept.md": 1,
+ "bad_inline_ref.md": 1,
+ "good_inline.md": 0,
+ "good_no_revert.md": 0
+}
