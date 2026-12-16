@@ -7,7 +7,7 @@
 
 ## 0. 준비
 
-- 기획 폴더 `docs/phm-planning/<YYYY-MM-DD>-<ascii-slug>/`와 그 안의 `work/`를 만든다. 위치 규칙은 `records.md` 2장을 따른다.
+- 기획 폴더 `docs/phm-planning/<YYYY-MM-DD>-<ascii-slug>/`와 그 안의 `work/`를 만든다. 위치 규칙은 `records.md` 2장을 따른다. 이미 `work/`가 있는 폴더에서 다시 돌리면 옛 `work/`를 `work-<YYYY-MM-DD>/`로 옮긴 뒤 시작한다(기존 PLAN은 후보 틀 하나로 넣는다).
 - `work/premise.md`에 **전제 묶음**을 쓴다. 모든 맥락의 시작점이자 마지막 검증 기준이다.
   - 사용자 원문 요청과 사용자 답변 원문(요약하지 않고 그대로. 단 비밀·토큰·개인정보는 `[가림: 종류]`로 바꾼다)
   - 필수 요구·사용자 권한 경계(SKILL.md 1장 기준). 항목마다 원문 근거를 인용하고, 원문에 직접 근거가 없는 항목은 `[작성자 해석]`으로 표시한다
@@ -87,7 +87,7 @@
 
 ## 3. PLAN 작성
 
-- 같은 종합자에게 이어서(가능하면 SendMessage로 맥락 유지) PLAN.md 작성을 요청한다. 사용자 답변이 있으면 함께 보낸다.
+- 같은 종합자에게 이어서(가능하면 SendMessage로 맥락 유지) PLAN.md 작성을 요청한다. 사용자 답변이 있으면 함께 보낸다. 사용자 답변은 도착 시점과 관계없이(종합 뒤 포함) 그대로 `work/premise.md`에 추가해, 이후 맥락이 항상 현재 전제를 보게 한다.
   - 이어서 보낼 수 없으면 새 종합자에게 premise.md, frame-*.md, synthesis.md를 원문으로 주고 PLAN 작성을 요청한다.
 - PLAN 형식은 `records.md` 3장과 `templates/PLAN.md`를 따른다. 서브에이전트는 스킬 폴더를 모르므로 두 파일의 **실제 경로**(`${CLAUDE_SKILL_DIR}` 기준)를 브리프에 준다. SKILL.md 3장의 복잡한 구조 신호가 있으면 `references/structure.md`의 실제 경로도 함께 준다.
 

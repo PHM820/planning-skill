@@ -55,6 +55,15 @@ if cp.exists() and fx.exists():
         got, _ = mod.check((fx / name).read_text(encoding="utf-8"))
         if len(got) != want:
             errs.append(f"check_plan {name}: {len(got)} error(s), expected {want}: {got}")
+    sp = fx / "sub_pair" / "docs" / "phm-planning" / "p"  # sub-PLAN sees the parent's IDs via `상위:`
+    for rel, want in (("sub-a/PLAN.md", 0), ("sub-b/PLAN.md", 1)):
+        got, _ = mod.check((sp / rel).read_text(encoding="utf-8"), str(sp / rel))
+        if len(got) != want:
+            errs.append(f"check_plan sub_pair/{rel}: {len(got)} error(s), expected {want}: {got}")
+    for pth, want in (("x/docs/phm-planning/a/PLAN.md", True), ("x/docs/phm-planning/a/sub-b/PLAN.md", True),
+                      ("x/skills/phm-planning/templates/PLAN.md", False)):
+        if mod.is_plan_path(pth) != want:
+            errs.append(f"is_plan_path({pth}) expected {want}")
 elif cp.exists():
     errs.append("check_plan.py has no fixtures (tests/check_plan)")
 

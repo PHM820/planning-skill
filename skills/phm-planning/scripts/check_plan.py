@@ -1,6 +1,8 @@
 """Mechanical checks for a phm-planning PLAN.md. Standard library only.
 
 usage: python check_plan.py <PLAN.md>
+A sub-PLAN may have a header line `상위: <parent PLAN.md path from project root>[, ...]`;
+IDs defined in the parent(s) count as defined in the sub-PLAN (parent not found: skipped).
 exit 0: no ERROR (WARN lines may remain) / 1: ERROR found / 2: usage or read error
 
 ERROR = must fix before reporting. WARN = look and either fix or keep with a reason.
@@ -37,7 +39,54 @@ def strip_comments(t):
     return re.sub(r"<!--.*?-->", "", t, flags=re.S)
 
 
-def check(text):
+def defined_ids(lines):
+    """IDs defined by a heading, a table's first cell, a list item start, or a table cell."""
+    defined = set()
+    # definitions: a heading, a table's first cell, or the start of a list item
+    for l in lines:
+        for pat in (r"^\s*#{1,6}\s+\**([A-Z]{1,2})-(\d{1,3})\b",
+                    r"^\s*\|\s*\**([A-Z]{1,2})-(\d{1,3})\**\s*\|",
+                    r"^\s*(?:[-*]|\d+\.)\s+\**([A-Z]{1,2})-(\d{1,3})\b"):
+            mm = re.match(pat, l)
+            if mm:
+                defined.add((mm.group(1), int(mm.group(2))))
+    # inline definitions, only where a table defines things:
+    #   "| **필수 요구 R-1** | ..."  (bold label of the first cell)
+    #   "| **필수 요구** | R-1 신사업 매출 ..."  (ID opening a cell, followed by words)
+    #   "... ・ B-2 주력 고객 ..."  (ID after a list separator inside a cell)
+    for l in lines:
+        if not l.lstrip().startswith("|"):
+            continue
+        for pat in (r"^\s*\|\s*\*\*[^|*]*?([A-Z]{1,2})-(\d{1,3})\*\*\s*\|",
+                    r"\|\s*\**([A-Z]{1,2})-(\d{1,3})\**[:\s]+\**[\"“'「]?(?=[가-힣A-Za-z]{2})",
+                    r"[・;]\s*([A-Z]{1,2})-(\d{1,3})\s+[\"“'「]?(?=[가-힣A-Za-z]{2})"):
+            for mm in re.finditer(pat, l):
+                defined.add((mm.group(1), int(mm.group(2))))
+    return defined
+
+
+def parent_defined(t, path):
+    """IDs defined in the PLAN(s) named by a `상위:` header line. Unfound parents are skipped."""
+    out = set()
+    m = re.search(r"^상위:\s*(.+)$", t, re.M)
+    if not m or not path:
+        return out
+    for raw in re.split(r"[,，]", m.group(1)):
+        raw = raw.strip().strip("`")
+        if not raw:
+            continue
+        cands = [Path(raw)] + [a / raw for a in Path(path).resolve().parents]
+        for c in cands:
+            if c.is_file():
+                try:
+                    out |= defined_ids(strip_comments(c.read_text(encoding="utf-8")).splitlines())
+                except (OSError, UnicodeDecodeError):
+                    pass
+                break
+    return out
+
+
+def check(text, path=None):
     errs, warns = [], []
     t = strip_comments(text)
     lines = t.splitlines()
@@ -71,27 +120,8 @@ def check(text):
         else:
             prose.append(l)
 
-    # 2. IDs: defined by a heading, a table's first cell, or the start of a list item
-    defined = set()
-    for l in lines:
-        for pat in (r"^\s*#{1,6}\s+\**([A-Z]{1,2})-(\d{1,3})\b",
-                    r"^\s*\|\s*\**([A-Z]{1,2})-(\d{1,3})\**\s*\|",
-                    r"^\s*(?:[-*]|\d+\.)\s+\**([A-Z]{1,2})-(\d{1,3})\b"):
-            mm = re.match(pat, l)
-            if mm:
-                defined.add((mm.group(1), int(mm.group(2))))
-    # inline definitions, only where a table defines things:
-    #   "| **필수 요구 R-1** | ..."  (bold label of the first cell)
-    #   "| **필수 요구** | R-1 신사업 매출 ..."  (ID opening a cell, followed by words)
-    #   "... ・ B-2 주력 고객 ..."  (ID after a list separator inside a cell)
-    for l in lines:
-        if not l.lstrip().startswith("|"):
-            continue
-        for pat in (r"^\s*\|\s*\*\*[^|*]*?([A-Z]{1,2})-(\d{1,3})\*\*\s*\|",
-                    r"\|\s*\**([A-Z]{1,2})-(\d{1,3})\**[:\s]+\**[\"“'「]?(?=[가-힣A-Za-z]{2})",
-                    r"[・;]\s*([A-Z]{1,2})-(\d{1,3})\s+[\"“'「]?(?=[가-힣A-Za-z]{2})"):
-            for mm in re.finditer(pat, l):
-                defined.add((mm.group(1), int(mm.group(2))))
+    # 2. IDs: defined here or, in a sub-PLAN, in a parent PLAN named by `상위:`
+    defined = defined_ids(lines) | parent_defined(t, path)
     def_prefix = {p for p, _ in defined}
     missing = {}
     for i, l in enumerate(lines, 1):
@@ -147,6 +177,10 @@ def check(text):
     return errs, warns
 
 
+def is_plan_path(path):
+    return bool(re.search(r"docs[\\/]phm-planning[\\/](?:[^\\/]+[\\/])+PLAN\.md$", path))
+
+
 def hook():
     import json
     try:
@@ -154,10 +188,10 @@ def hook():
     except ValueError:
         return 0
     path = (data.get("tool_input") or {}).get("file_path") or ""
-    if not re.search(r"phm-planning[\\/][^\\/]+[\\/]PLAN\.md$", path):
+    if not is_plan_path(path):
         return 0
     try:
-        errs, _ = check(Path(path).read_text(encoding="utf-8"))
+        errs, _ = check(Path(path).read_text(encoding="utf-8"), path)
     except (OSError, UnicodeDecodeError):
         return 0
     log = os.environ.get("PHM_PLAN_HOOK_LOG")
@@ -184,7 +218,7 @@ def main():
     except (OSError, UnicodeDecodeError) as e:
         print(f"ERROR 읽기 실패: {e}")
         return 2
-    errs, warns = check(text)
+    errs, warns = check(text, sys.argv[1])
     for e in errs:
         print("ERROR", e)
     for w in warns:
